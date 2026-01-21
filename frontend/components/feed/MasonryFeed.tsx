@@ -17,9 +17,14 @@ const BACKEND_URL = Constants.expoConfig?.extra?.EXPO_PUBLIC_BACKEND_URL || proc
 
 interface MasonryFeedProps {
   categoryId?: string;
+  searchFilters?: {
+    query?: string;
+    contentType?: string;
+    category?: string;
+  };
 }
 
-export const MasonryFeed: React.FC<MasonryFeedProps> = ({ categoryId }) => {
+export const MasonryFeed: React.FC<MasonryFeedProps> = ({ categoryId, searchFilters }) => {
   const router = useRouter();
   const [content, setContent] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
@@ -31,9 +36,21 @@ export const MasonryFeed: React.FC<MasonryFeedProps> = ({ categoryId }) => {
     try {
       if (!refresh && !hasMore) return;
       
-      const url = categoryId
-        ? `${BACKEND_URL}/api/content?category_id=${categoryId}&page=${pageNum}&limit=20`
-        : `${BACKEND_URL}/api/content?page=${pageNum}&limit=20`;
+      // Build query params
+      const params = new URLSearchParams();
+      params.append('page', pageNum.toString());
+      params.append('limit', '20');
+      
+      if (categoryId) params.append('category_id', categoryId);
+      if (searchFilters?.contentType) params.append('content_type', searchFilters.contentType);
+      if (searchFilters?.category) params.append('category_id', searchFilters.category);
+      
+      let url = `${BACKEND_URL}/api/content?${params.toString()}`;
+      
+      // If there's a search query, search in articles (backward compatible)
+      if (searchFilters?.query) {
+        url = `${BACKEND_URL}/api/articles?search=${encodeURIComponent(searchFilters.query)}`;
+      }
       
       const response = await fetch(url);
       if (response.ok) {
@@ -54,7 +71,7 @@ export const MasonryFeed: React.FC<MasonryFeedProps> = ({ categoryId }) => {
       setLoading(false);
       setRefreshing(false);
     }
-  }, [categoryId, hasMore]);
+  }, [categoryId, searchFilters, hasMore]);
 
   useEffect(() => {
     fetchContent(1, true);
