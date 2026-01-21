@@ -75,7 +75,7 @@ export const MasonryFeed: React.FC<MasonryFeedProps> = ({ categoryId, searchFilt
 
   useEffect(() => {
     fetchContent(1, true);
-  }, [categoryId]);
+  }, [categoryId, searchFilters]);
 
   const onRefresh = useCallback(() => {
     setRefreshing(true);
