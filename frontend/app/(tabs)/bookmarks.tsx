@@ -89,7 +89,7 @@ export default function BookmarksScreen() {
       <FlashList
         data={bookmarks}
         renderItem={({ item }) => (
-          <ArticleCard article={item} onPress={() => handleArticlePress(item.article_id)} />
+          <ArticleCard article={item} onPress={() => handleArticlePress(item)} />
         )}
         estimatedItemSize={200}
         refreshControl={
