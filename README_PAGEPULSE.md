@@ -1,10 +1,10 @@
-# 📱 PagePulse - E-Magazine Mobile App
+# 📱 Lekh's Say - E-Magazine Mobile App
 
 **Aapka Digital Magazine** - A complete, production-ready e-magazine mobile application built with Expo (React Native), FastAPI, and MongoDB.
 
 ## 🎯 App Overview
 
-PagePulse ek full-featured digital magazine app hai jo Hindi aur English dono mein content provide karta hai. Users articles padh sakte hain, like/comment kar sakte hain, bookmarks save kar sakte hain, aur admins naye articles create kar sakte hain.
+Lekh's Say ek full-featured digital magazine app hai jo Hindi aur English dono mein content provide karta hai. Users articles padh sakte hain, like/comment kar sakte hain, bookmarks save kar sakte hain, aur admins naye articles create kar sakte hain.
 
 ### ✨ Key Features
 
