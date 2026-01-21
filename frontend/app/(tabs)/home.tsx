@@ -1,20 +1,16 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import {
   View,
   Text,
   StyleSheet,
   TouchableOpacity,
-  RefreshControl,
-  ActivityIndicator,
-  TextInput,
   StatusBar,
 } from 'react-native';
-import { FlashList } from '@shopify/flash-list';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import Constants from 'expo-constants';
+import { MasonryFeed } from '../../components/feed/MasonryFeed';
+import { Colors, Typography, Spacing } from '../../constants/DesignSystem';
 import { useAuthStore } from '../../store/authStore';
-import { ArticleCard } from '../../components/ArticleCard';
 
 const BACKEND_URL = Constants.expoConfig?.extra?.EXPO_PUBLIC_BACKEND_URL || process.env.EXPO_PUBLIC_BACKEND_URL;
 
