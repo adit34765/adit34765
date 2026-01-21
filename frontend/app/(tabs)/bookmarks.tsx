@@ -65,8 +65,13 @@ export default function BookmarksScreen() {
     fetchBookmarks();
   };
 
-  const handleArticlePress = (articleId: string) => {
-    router.push(`/article/${articleId}`);
+  const handleArticlePress = (item: Article) => {
+    // Navigate based on content type
+    if (item.content_type) {
+      router.push(`/content/${item.content_id || item.article_id}`);
+    } else {
+      router.push(`/article/${item.article_id}`);
+    }
   };
 
   if (loading) {
