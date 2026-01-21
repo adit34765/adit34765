@@ -12,115 +12,41 @@ import { MasonryFeed } from '../../components/feed/MasonryFeed';
 import { Colors, Typography, Spacing } from '../../constants/DesignSystem';
 import { useAuthStore } from '../../store/authStore';
 
-const BACKEND_URL = Constants.expoConfig?.extra?.EXPO_PUBLIC_BACKEND_URL || process.env.EXPO_PUBLIC_BACKEND_URL;
-
-interface Article {
-  article_id: string;
-  title: string;
-  excerpt: string;
-  cover_image?: string;
-  category_name: string;
-  author_name: string;
-  views: number;
-  likes: number;
-  created_at: string;
-}
-
 export default function HomeScreen() {
   const router = useRouter();
   const { user } = useAuthStore();
-  const [articles, setArticles] = useState<Article[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [refreshing, setRefreshing] = useState(false);
-  const [search, setSearch] = useState('');
-
-  const fetchArticles = async () => {
-    try {
-      const url = search
-        ? `${BACKEND_URL}/api/articles?search=${encodeURIComponent(search)}`
-        : `${BACKEND_URL}/api/articles`;
-      
-      const response = await fetch(url);
-      if (response.ok) {
-        const data = await response.json();
-        setArticles(data);
-      }
-    } catch (error) {
-      console.error('Failed to fetch articles:', error);
-    } finally {
-      setLoading(false);
-      setRefreshing(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchArticles();
-  }, [search]);
-
-  const onRefresh = () => {
-    setRefreshing(true);
-    fetchArticles();
-  };
-
-  const handleArticlePress = (articleId: string) => {
-    router.push(`/article/${articleId}`);
-  };
-
-  if (loading) {
-    return (
-      <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color="#3B82F6" />
-      </View>
-    );
-  }
 
   return (
     <View style={styles.container}>
-      <StatusBar barStyle="light-content" />
+      <StatusBar barStyle="dark-content" backgroundColor={Colors.light.background} />
       
+      {/* PINTEREST-STYLE HEADER */}
       <View style={styles.header}>
-        <Text style={styles.greeting}>Namaste, {user?.name?.split(' ')[0] || 'Reader'}!</Text>
-        {user?.role === 'admin' && (
+        <View style={styles.headerLeft}>
+          <Text style={styles.logo}>Lekh's Say</Text>
+        </View>
+        
+        <View style={styles.headerRight}>
+          {user?.role === 'admin' && (
+            <TouchableOpacity
+              style={styles.headerIcon}
+              onPress={() => router.push('/(admin)/create-article')}
+            >
+              <Ionicons name="add-circle-outline" size={28} color={Colors.light.accent} />
+            </TouchableOpacity>
+          )}
+          
           <TouchableOpacity
-            style={styles.addButton}
-            onPress={() => router.push('/(admin)/create-article')}
+            style={styles.headerIcon}
+            onPress={() => router.push('/(tabs)/profile')}
           >
-            <Ionicons name="add-circle" size={28} color="#3B82F6" />
+            <Ionicons name="person-circle-outline" size={28} color={Colors.light.text} />
           </TouchableOpacity>
-        )}
+        </View>
       </View>
 
-      <View style={styles.searchContainer}>
-        <Ionicons name="search" size={20} color="#64748B" style={styles.searchIcon} />
-        <TextInput
-          style={styles.searchInput}
-          placeholder="Search articles..."
-          placeholderTextColor="#64748B"
-          value={search}
-          onChangeText={setSearch}
-        />
-      </View>
-
-      <FlashList
-        data={articles}
-        renderItem={({ item }) => (
-          <ArticleCard article={item} onPress={() => handleArticlePress(item.article_id)} />
-        )}
-        estimatedItemSize={200}
-        refreshControl={
-          <RefreshControl
-            refreshing={refreshing}
-            onRefresh={onRefresh}
-            tintColor="#3B82F6"
-          />
-        }
-        ListEmptyComponent={
-          <View style={styles.emptyContainer}>
-            <Ionicons name="newspaper-outline" size={64} color="#475569" />
-            <Text style={styles.emptyText}>No articles found</Text>
-          </View>
-        }
-      />
+      {/* MASONRY FEED */}
+      <MasonryFeed />
     </View>
   );
 }
