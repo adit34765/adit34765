@@ -170,7 +170,7 @@ export default function ArticleDetailScreen() {
   const handleShare = async () => {
     try {
       await Share.share({
-        message: `${article?.title}\n\nRead on PagePulse app`,
+        message: `${article?.title}\n\nRead on Lekh's Say app`,
       });
     } catch (error) {
       console.error('Share failed:', error);
