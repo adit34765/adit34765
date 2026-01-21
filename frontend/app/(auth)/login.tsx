@@ -19,7 +19,7 @@ export default function LoginScreen() {
       <View style={styles.content}>
         <View style={styles.header}>
           <Ionicons name="book" size={80} color="#3B82F6" />
-          <Text style={styles.title}>PagePulse</Text>
+          <Text style={styles.title}>Lekh's Say</Text>
           <Text style={styles.subtitle}>Aapka Digital Magazine</Text>
           <Text style={styles.description}>
             Articles, stories aur latest updates padhiye.
