@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -9,12 +9,18 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { MasonryFeed } from '../../components/feed/MasonryFeed';
+import { SearchBar } from '../../components/search/SearchBar';
 import { Colors, Typography, Spacing } from '../../constants/DesignSystem';
 import { useAuthStore } from '../../store/authStore';
 
 export default function HomeScreen() {
   const router = useRouter();
   const { user } = useAuthStore();
+  const [searchFilters, setSearchFilters] = useState<any>({});
+
+  const handleSearch = (query: string, filters: any) => {
+    setSearchFilters({ query, ...filters });
+  };
 
   return (
     <View style={styles.container}>
@@ -30,7 +36,7 @@ export default function HomeScreen() {
           {user?.role === 'admin' && (
             <TouchableOpacity
               style={styles.headerIcon}
-              onPress={() => router.push('/(admin)/create-article')}
+              onPress={() => router.push('/(admin)/create-content')}
             >
               <Ionicons name="add-circle-outline" size={28} color={Colors.light.accent} />
             </TouchableOpacity>
@@ -45,8 +51,11 @@ export default function HomeScreen() {
         </View>
       </View>
 
+      {/* SEARCH BAR */}
+      <SearchBar onSearch={handleSearch} />
+
       {/* MASONRY FEED */}
-      <MasonryFeed />
+      <MasonryFeed searchFilters={searchFilters} />
     </View>
   );
 }
