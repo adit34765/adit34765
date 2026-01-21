@@ -11,7 +11,7 @@
     "description": "Aapka Digital Magazine - Read articles in Hindi & English",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.pagepulse.app",
+      "bundleIdentifier": "com.lekhssay.app",
       "infoPlist": {
         "NSPhotoLibraryUsageDescription": "Upload cover images for articles",
         "NSCameraUsageDescription": "Take photos for article covers"
@@ -22,7 +22,7 @@
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#0F172A"
       },
-      "package": "com.pagepulse.app",
+      "package": "com.lekhssay.app",
       "permissions": [
         "CAMERA",
         "READ_EXTERNAL_STORAGE",
