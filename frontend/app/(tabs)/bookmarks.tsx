@@ -18,6 +18,8 @@ const BACKEND_URL = Constants.expoConfig?.extra?.EXPO_PUBLIC_BACKEND_URL || proc
 
 interface Article {
   article_id: string;
+  content_id?: string;
+  content_type?: string;
   title: string;
   excerpt: string;
   cover_image?: string;
