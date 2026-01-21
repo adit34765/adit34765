@@ -184,7 +184,7 @@ export default function ContentDetailScreen() {
 
           {/* Cover Image */}
           {content.cover_image && (
-            <FastImage
+            <Image
               source={{ uri: content.cover_image }}
               style={styles.coverImage}
               resizeMode="cover"
