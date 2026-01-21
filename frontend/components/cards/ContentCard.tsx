@@ -113,7 +113,7 @@ const MusicCard: React.FC<ContentCardProps> = ({ item, onPress }) => {
       onPress={onPress}
       activeOpacity={0.9}
     >
-      <FastImage
+      <Image
         source={{ uri: item.cover_image?.url || item.cover_image }}
         style={styles.musicCover}
         resizeMode="cover"
