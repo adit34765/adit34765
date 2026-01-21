@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "PagePulse",
-    "slug": "pagepulse",
+    "name": "Lekh's Say",
+    "slug": "lekhssay",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "pagepulse",
+    "scheme": "lekhssay",
     "userInterfaceStyle": "dark",
     "newArchEnabled": true,
     "description": "Aapka Digital Magazine - Read articles in Hindi & English",
