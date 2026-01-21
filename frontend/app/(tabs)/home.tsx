@@ -54,57 +54,36 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0F172A',
-  },
-  loadingContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: '#0F172A',
+    backgroundColor: Colors.light.background,
   },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingHorizontal: 16,
-    paddingVertical: 16,
+    paddingHorizontal: Spacing.s,
+    paddingVertical: Spacing.xs,
+    paddingTop: Spacing.m,
+    backgroundColor: Colors.light.background,
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.light.borderLight,
   },
-  greeting: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    color: '#fff',
-  },
-  addButton: {
-    padding: 4,
-  },
-  searchContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#1E293B',
-    marginHorizontal: 16,
-    marginBottom: 16,
-    paddingHorizontal: 16,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: '#334155',
-  },
-  searchIcon: {
-    marginRight: 8,
-  },
-  searchInput: {
+  headerLeft: {
     flex: 1,
-    color: '#fff',
-    fontSize: 16,
-    paddingVertical: 12,
   },
-  emptyContainer: {
+  logo: {
+    fontSize: 22,
+    fontFamily: Typography.serif,
+    fontWeight: Typography.weights.bold,
+    color: Colors.light.text,
+  },
+  headerRight: {
+    flexDirection: 'row',
+    gap: Spacing.xs,
+  },
+  headerIcon: {
+    width: 40,
+    height: 40,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: 64,
-  },
-  emptyText: {
-    fontSize: 16,
-    color: '#64748B',
-    marginTop: 16,
   },
 });
