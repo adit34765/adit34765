@@ -1,4 +1,4 @@
-# 🚀 PagePulse - Quick Start Guide
+# 🚀 Lekh's Say - Quick Start Guide
 
 ## Bilkul Simple Steps mein App Chalao!
 
